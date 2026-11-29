@@ -1,9 +1,7 @@
 backend:
   name: github
-  repo: kutilov202-ai/tomas   # замените на ваш GitHub username и имя репозитория
-  branch: main                              # если ваша основная ветка называется master, измените здесь
-  base_url: https://decap-cms-oauth.netlify.app
-  auth_endpoint: /auth
+  repo: kutilov202-ai/tomas
+  branch: main
 
 # Использование публичного прокси для аутентификации, приведённого в результатах поиска
 identity:
