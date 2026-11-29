@@ -1,13 +1,13 @@
 backend:
   name: github
-  repo: ваш-username/название-репозитория   # замените на ваш GitHub username и имя репозитория
+  repo: kutilov202-ai/tomas   # замените на ваш GitHub username и имя репозитория
   branch: main                              # если ваша основная ветка называется master, измените здесь
   base_url: https://decap-cms-oauth.netlify.app
   auth_endpoint: /auth
 
 # Использование публичного прокси для аутентификации, приведённого в результатах поиска
 identity:
-  client_id: ваш-client-id                  # будет получен на шаге 2 ниже
+  client_id: Ov23lixemJx9Zfv8fRVS                  # будет получен на шаге 2 ниже
 
 media_folder: "images"                      # место хранения загруженных изображений
 public_folder: "/images"                    # путь доступа к изображениям на сайте
