@@ -14,7 +14,6 @@
         .product-card .price { color: #e91e63; font-weight: bold; font-size: 1.1rem; }
         .product-card .desc { color: #666; font-size: 0.9rem; }
     </style>
-    <!-- Подключаем библиотеку для парсинга YAML -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 </head>
 <body>
@@ -40,23 +39,32 @@
                 catalog.innerHTML = ''; 
 
                 for (const file of files) {
-                    if (file.name.endsWith('.md')) {
+                    if (file.name.endsWith('.md') || file.name.endsWith('.json')) {
                         const rawResponse = await fetch(file.download_url);
                         const text = await rawResponse.text();
 
-                        // Извлекаем YAML-часть (между --- и ---)
-                        const parts = text.split('---');
-                        if (parts.length >= 3) {
-                            // Парсим YAML
-                            const data = jsyaml.load(parts[1]);
+                        let data = null;
 
+                        // 1. Пытаемся прочитать как JSON (так сохраняет Sveltia)
+                        try {
+                            data = JSON.parse(text);
+                        } catch (e) {
+                            // 2. Если не вышло, пробуем как Markdown/YAML (классический Decap)
+                            const parts = text.split('---');
+                            if (parts.length >= 3) {
+                                data = jsyaml.load(parts[1]);
+                            }
+                        }
+
+                        if (data) {
                             const card = document.createElement('div');
                             card.className = 'product-card';
                             
-                            // Формируем путь к картинке. CMS сохраняет её как /images/...
+                            // Берем картинку. Если путь начинается с /images, делаем его относительным
                             let imgSrc = data.image || '';
-                            
-                            const imgHtml = imgSrc ? `<img src=".${imgSrc}" alt="${data.title || 'Товар'}">` : '';
+                            if (imgSrc.startsWith('/')) imgSrc = '.' + imgSrc;
+
+                            const imgHtml = imgSrc ? `<img src="${imgSrc}" alt="${data.title || 'Товар'}">` : '';
 
                             card.innerHTML = `
                                 ${imgHtml}
