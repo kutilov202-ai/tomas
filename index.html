@@ -14,6 +14,8 @@
         .product-card .price { color: #e91e63; font-weight: bold; font-size: 1.1rem; }
         .product-card .desc { color: #666; font-size: 0.9rem; }
     </style>
+    <!-- Подключаем библиотеку для парсинга YAML -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 </head>
 <body>
     <h1>Наш Магазин</h1>
@@ -42,25 +44,28 @@
                         const rawResponse = await fetch(file.download_url);
                         const text = await rawResponse.text();
 
-                        // УЛУЧШЕННЫЙ ПАРСЕР: теперь он игнорирует кавычки и берет всё до конца строки
-                        const titleMatch = text.match(/title:\s*["']?([^"'\n]+)["']?/);
-                        const priceMatch = text.match(/price:\s*([\d.]+)/);
-                        const descMatch = text.match(/description:\s*["']?([^"'\n]+)["']?/);
-                        const imageMatch = text.match(/image:\s*["']?([^"'\n]+)["']?/);
+                        // Извлекаем YAML-часть (между --- и ---)
+                        const parts = text.split('---');
+                        if (parts.length >= 3) {
+                            // Парсим YAML
+                            const data = jsyaml.load(parts[1]);
 
-                        const card = document.createElement('div');
-                        card.className = 'product-card';
-                        
-                        // Если картинка есть, добавляем тег img
-                        const imgHtml = imageMatch ? `<img src="${imageMatch[1]}" alt="${titleMatch ? titleMatch[1] : 'Товар'}">` : '';
-                        
-                        card.innerHTML = `
-                            ${imgHtml}
-                            <h2>${titleMatch ? titleMatch[1] : 'Без названия'}</h2>
-                            <div class="price">${priceMatch ? priceMatch[1] : '0'} ₽</div>
-                            <div class="desc">${descMatch ? descMatch[1] : 'Описание отсутствует'}</div>
-                        `;
-                        catalog.appendChild(card);
+                            const card = document.createElement('div');
+                            card.className = 'product-card';
+                            
+                            // Формируем путь к картинке. CMS сохраняет её как /images/...
+                            let imgSrc = data.image || '';
+                            
+                            const imgHtml = imgSrc ? `<img src=".${imgSrc}" alt="${data.title || 'Товар'}">` : '';
+
+                            card.innerHTML = `
+                                ${imgHtml}
+                                <h2>${data.title || 'Без названия'}</h2>
+                                <div class="price">${data.price || '0'} ₽</div>
+                                <div class="desc">${data.description || 'Описание отсутствует'}</div>
+                            `;
+                            catalog.appendChild(card);
+                        }
                     }
                 }
             } catch (error) {
