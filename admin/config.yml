@@ -3,17 +3,33 @@ backend:
   repo: kutilov202-ai/tomas
   branch: main
 
-# Использование публичного прокси для аутентификации, приведённого в результатах поиска
-identity:
-  client_id: Ov23lixemJx9Zfv8fRVS                  # будет получен на шаге 2 ниже
-
-media_folder: "images"                      # место хранения загруженных изображений
-public_folder: "/images"                    # путь доступа к изображениям на сайте
+media_folder: "images"
+public_folder: "/images"
 
 collections:
-  - name: "products"
-    label: "Товары"
-    folder: "content/products"              # каждая запись о товаре будет сохранена как файл .md в этой папке
+  - name: "outerwear"
+    label: "Верхняя одежда"
+    folder: "content/outerwear"
+    create: true
+    fields:
+      - { label: "Название", name: "title", widget: "string" }
+      - { label: "Цена", name: "price", widget: "number" }
+      - { label: "Описание", name: "description", widget: "text" }
+      - { label: "Изображение", name: "image", widget: "image" }
+
+  - name: "sweaters"
+    label: "Свитеры"
+    folder: "content/sweaters"
+    create: true
+    fields:
+      - { label: "Название", name: "title", widget: "string" }
+      - { label: "Цена", name: "price", widget: "number" }
+      - { label: "Описание", name: "description", widget: "text" }
+      - { label: "Изображение", name: "image", widget: "image" }
+
+  - name: "jeans"
+    label: "Джинсы"
+    folder: "content/jeans"
     create: true
     fields:
       - { label: "Название", name: "title", widget: "string" }
