@@ -1,0 +1,24 @@
+backend:
+  name: github
+  repo: ваш-username/название-репозитория   # замените на ваш GitHub username и имя репозитория
+  branch: main                              # если ваша основная ветка называется master, измените здесь
+  base_url: https://decap-cms-oauth.netlify.app
+  auth_endpoint: /auth
+
+# Использование публичного прокси для аутентификации, приведённого в результатах поиска
+identity:
+  client_id: ваш-client-id                  # будет получен на шаге 2 ниже
+
+media_folder: "images"                      # место хранения загруженных изображений
+public_folder: "/images"                    # путь доступа к изображениям на сайте
+
+collections:
+  - name: "products"
+    label: "Товары"
+    folder: "content/products"              # каждая запись о товаре будет сохранена как файл .md в этой папке
+    create: true
+    fields:
+      - { label: "Название", name: "title", widget: "string" }
+      - { label: "Цена", name: "price", widget: "number" }
+      - { label: "Описание", name: "description", widget: "text" }
+      - { label: "Изображение", name: "image", widget: "image" }
